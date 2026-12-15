@@ -122,3 +122,51 @@ html[data-color-mode="light"] .secondary-button { background:#ffffff; color:#172
 html[data-color-mode="dark"] #stop-local-server{background:#123c3a;border-color:#2dd4bf;color:#ecfeff}
 html[data-color-mode="dark"] #stop-local-server:hover{background:#155e59;border-color:#5eead4}
 #stop-local-server:focus-visible{outline:3px solid #5eead4;outline-offset:3px}
+
+.analytics-mobile-summary {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .analytics-mobile-summary {
+    position: fixed;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    left: 12px;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 8px;
+    border: 1px solid #687783;
+    border-radius: 12px;
+    background: #fffdf9;
+    color: #172033;
+    box-shadow: 0 4px 16px #0003;
+  }
+
+  .analytics-mobile-summary button {
+    min-height: 44px;
+    padding: 4px 9px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.875rem;
+    cursor: pointer;
+  }
+
+  .analytics-mobile-summary button:first-child {
+    text-decoration: underline;
+  }
+
+  .analytics-mobile-summary button:last-child {
+    min-width: 44px;
+  }
+
+  .analytics-mobile-summary button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+  }
+}

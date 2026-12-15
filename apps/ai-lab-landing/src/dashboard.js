@@ -47,13 +47,36 @@ function initializeAnalyticsNotice() {
   if (!dialog || !reopen || !close || !acknowledge) return false;
 
   const open = () => { if (!dialog.open) dialog.showModal(); };
-  const dismiss = () => { dismissAnalyticsNotice(); dialog.close(); };
+  const dismiss = () => {
+    dismissAnalyticsNotice();
+    dialog.close();
+    document.querySelector('.analytics-mobile-summary')?.remove();
+  };
   reopen.addEventListener('click', () => { info?.close(); open(); });
   close.addEventListener('click', dismiss);
   acknowledge.addEventListener('click', dismiss);
   dialog.addEventListener('cancel', event => { event.preventDefault(); dismiss(); });
   dialog.addEventListener('click', event => { if (event.target === dialog) dismiss(); });
-  if (!isAnalyticsNoticeDismissed()) window.requestAnimationFrame(open);
+  if (!isAnalyticsNoticeDismissed()) {
+    if (window.matchMedia?.('(max-width: 720px)').matches) {
+      const summary = document.createElement('aside');
+      summary.className = 'analytics-mobile-summary';
+      summary.setAttribute('aria-label', 'Analytics information');
+      const details = document.createElement('button');
+      details.type = 'button';
+      details.textContent = 'Analytics information';
+      const hide = document.createElement('button');
+      hide.type = 'button';
+      hide.textContent = '×';
+      hide.setAttribute('aria-label', 'Close analytics notice');
+      details.addEventListener('click', open);
+      hide.addEventListener('click', () => { dismissAnalyticsNotice(); summary.remove(); });
+      summary.append(details, hide);
+      document.body.append(summary);
+    } else {
+      window.requestAnimationFrame(open);
+    }
+  }
   return true;
 }
 document.addEventListener('DOMContentLoaded',()=>{
